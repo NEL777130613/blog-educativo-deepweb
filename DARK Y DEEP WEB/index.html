@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepAcademy | Guía de Nelda Rojas Erazo</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --accent-color: #00ff41; 
+            --text-main: #e0e0e0;
+            --text-dim: #a0a0a0;
+            --danger: #ff4444;
+            --border: #222;
+            --header-height: 75px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.8;
+            margin: 0;
+            padding-top: var(--header-height);
+            user-select: none; /* Bloquea selección de texto para evitar copia */
+        }
+
+        /* HEADER PROFESIONAL [Inspiración Webescuela] */
+        header.top-nav {
+            background: rgba(0, 0, 0, 0.98);
+            height: var(--header-height);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            border-bottom: 1px solid var(--accent-color);
+            z-index: 1000;
+            box-sizing: border-box;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .btn-intranet {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .btn-intranet:hover {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 40px;
+            border: 1px dashed #222;
+        }
+
+        .hero h1 { font-size: 3rem; margin: 0; }
+        .hero h1 span { color: var(--accent-color); }
+        .hero p { color: var(--text-dim); font-size: 1.1rem; margin-top: 10px; }
+
+        /* MENÚ TEMÁTICO [Inspiración image_2c5cc9.png] */
+        .content-menu {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 35px;
+            margin: 50px 0;
+        }
+
+        .content-menu h3 { 
+            color: var(--accent-color); 
+            border-bottom: 1px solid #30363d; 
+            padding-bottom: 15px; 
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .content-menu ul { list-style: none; padding: 0; }
+        .content-menu ul li { margin: 15px 0; padding-left: 25px; position: relative; }
+        .content-menu ul li::before { content: ">>"; position: absolute; left: 0; color: var(--accent-color); font-size: 0.8rem; }
+        .content-menu a { color: #58a6ff; text-decoration: none; font-size: 1.1rem; }
+        .content-menu a:hover { text-decoration: underline; color: var(--accent-color); }
+
+        /* SECCIONES Y TEXTO EXTENDIDO */
+        h2 { 
+            color: var(--accent-color); 
+            border-left: 6px solid var(--accent-color); 
+            padding-left: 20px; 
+            margin: 70px 0 30px 0;
+            font-size: 2rem;
+        }
+
+        p { margin-bottom: 25px; text-align: justify; color: #ccc; }
+        
+        .highlight-box {
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 4px;
+        }
+
+        article img { 
+            width: 100%; 
+            border-radius: 8px; 
+            border: 1px solid var(--border); 
+            margin: 40px 0;
+            filter: grayscale(0.5);
+        }
+
+        /* MODAL INTRANET */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-content {
+            background-color: #050505;
+            margin: 10% auto;
+            padding: 50px;
+            border: 1px solid var(--accent-color);
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 255, 65, 0.1);
+        }
+
+        input[type="password"] {
+            background: #000;
+            border: 1px solid #333;
+            color: var(--accent-color);
+            padding: 15px;
+            width: 100%;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: monospace;
+            box-sizing: border-box;
+        }
+
+        .btn-access {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* CAJA DE AUTOR [Inspiración image_2c5d29.png] */
+        .author-box {
+            border: 1px solid #30363d;
+            padding: 45px;
+            margin-top: 100px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(145deg, #0d1117, #050505);
+            border-radius: 10px;
+        }
+
+        .author-box img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent-color); padding: 5px; }
+        .author-box div h4 { margin: 0 0 10px 0; color: var(--accent-color); font-size: 1.6rem; }
+        .author-box div p { font-size: 0.95rem; color: var(--text-dim); line-height: 1.6; }
+    </style>
+</head>
+<body id="home" oncontextmenu="return false;">
+
+    <header class="top-nav">
+        <div class="logo">DEEP_RESOURCES</div>
+        <div class="nav-buttons">
+            <a href="#home" class="nav-btn">Inicio</a>
+            <button class="nav-btn" onclick="alert('Iniciando descarga segura de repositorio...')">PDF RECURSOS</button>
+            <button class="nav-btn btn-intranet" onclick="openModal()">ACCESO INTRANET</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>DEEP <span>ACADEMY</span></h1>
+            <p>Explorando las dimensiones ocultas de la infraestructura digital.</p>
+        </section>
+
+        <nav class="content-menu">
+            <h3>Menú temático del contenido</h3>
+            <ul>
+                <li><a href="#conceptos">1. Conceptos Fundamentales: ¿Qué es un Blog en la Deep Web?</a></li>
+                <li><a href="#arquitectura">2. Arquitectura de los Niveles de Internet</a></li>
+                <li><a href="#darkweb">3. Dark Web: Más allá del Navegador Estándar</a></li>
+                <li><a href="#anonimato">4. Herramientas de Anonimato y Cifrado</a></li>
+                <li><a href="#seguridad">5. Seguridad Avanzada y Protocolos Críticos</a></li>
+            </ul>
+        </nav>
+
+        <article>
+            <section id="conceptos">
+                <h2>1. Conceptos Fundamentales</h2>
+                <p>Para entender la <strong>Deep Web</strong>, primero debemos desmitificar su imagen. Un blog en esta capa funciona bajo los mismos principios informativos que uno superficial, pero con una diferencia clave: la <strong>no indexabilidad</strong>.</p>
+                <p>La web oscura es la parte oculta de Internet. Constituye aproximadamente el 6 % del contenido de Internet y forma parte de un área mucho más grande conocida como Deep Web, que a la inversa constituye un enorme 90 % de Internet. 
+                   Solo se puede acceder a él a través de navegadores específicos y es una serie de sitios web que requieren una autorización específica para entrar. Los sitios web oscuros permiten a los usuarios un anonimato sin igual debido al software de cifrado como el navegador Tor (abreviado como The Onion Router). A diferencia de la surface web, la dark web no utiliza información disponible en motores de búsqueda como Google o Bing; en su lugar, utiliza contenido de fuentes individuales: foros, correo electrónico, redes sociales y bases de datos de la empresa. 
+                   Todo en la web oscura está descentralizado y, para acceder a su contenido, los usuarios deben escribir enlaces complejos compuestos de números y letras. Por ejemplo, el sitio web de comercio conocido como “Mercado soñado” tiene la siguiente dirección: “eajwlvm3z2lcca76.onion”.
+                   Estas funciones son la razón por la que la dark web es un lugar atractivo para hacer negocios para los delincuentes. </p>
+                <p>Mientras que un sitio estándar busca el SEO para aparecer en buscadores, los sitios de la red profunda están diseñados para ser privados o compartidos únicamente mediante enlaces directos. Esto incluye desde historiales clínicos hasta bases de datos de investigación científica que no deben ser públicas.</p>
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80" alt="Tecnología de Red">
+            </section>
+
+            <section id="arquitectura">
+                <h2>2. Arquitectura de los Niveles de Internet</h2>
+                <p>La red se organiza en capas de accesibilidad técnica. El 90% de Internet es inaccesible para los rastreadores convencionales. Esta arquitectura permite la existencia de intranets corporativas, sistemas de pago seguro y nubes privadas que protegen la economía global.</p>
+                <p>Si explicamos que es la arquitectura de red, se trata de la forma en la que se organizan y se interconectan los distintos dispositivos y equipos que funcionan en una misma red de telecomunicaciones. Es decir, agrupa tanto los componentes físicos como los lógicos. 
+                   Y permite gestionarlos, monitorizarlos y organizarlos de forma centralizada. 
+                   Además, esta estructura es la que define la organización y la conexión entre los diferentes elementos y servicios que funcionan en una misma red. Entre los componentes puede haber routers, switches, acess point, cables, servidores, firewalls, etcétera.  
+                   Se pueden configurar diferentes protocolos de comunicación e intercambio de datos, incluso herramientas de seguridad para proteger tanto la red como los dispositivos conectados a ella. Y esta infraestructura es escalable y se puede ir adaptando a las necesidades de cada red, actualizando así componentes o elementos sin que afecta a su funcionamiento global. </p>
+                <div class="highlight-box">
+                    <strong>Nivel 0 (Surface Web):</strong> Redes sociales, noticias y sitios públicos.<br>
+                    <strong>Nivel 1-3 (Deep Web):</strong> Bases de datos, archivos gubernamentales, nubes privadas.<br>
+                    <strong>Nivel 4+ (Dark Web):</strong> Redes superpuestas (Overlays) que requieren software de cifrado.
+                </div>
+            </section>
+
+            <section id="darkweb">
+                <h2>3. Dark Web: Más allá del Navegador Estándar</h2>
+                <p>La Dark Web es una pequeña subsección de la Deep Web que utiliza protocolos de red específicos. No se accede con HTTP convencional, sino mediante redes P2P o sistemas de enrutamiento anónimo como TOR o I2P.</p>
+                <p>El Dark Web es la porción de la Internet a la que solo se puede acceder a través de un software específico. La mayor parte de la navegación casual de la Web se realiza en una pequeña parte (5-10%) del total 
+                   de la World Wide Web; esto a veces se llama la Surface Web. El otro 90-95%—la Deep Web—es básicamente todo el contenido no indexado por los motores de búsqueda. El Dark Web, a su vez, es una parte fraccional 
+                   de la Deep Web más grande y requiere navegadores especiales para visualizar y navegar.</p>
+                   <p>Varias características técnicas hacen que el Dark Web sea un subconjunto único de la Deep Web. Los sitios del Dark Web no son visibles en navegadores estándar como Chrome o Safari—acceder a sitios del Dark Web 
+                   requiere un navegador especial. Los protocolos de anonimato son una práctica estándar para los usuarios del Dark Web; el tráfico a menudo está más fuertemente encriptado y, a veces, se enruta a través de servidores proxy. 
+                   Tomadas en conjunto, estas técnicas hacen que sea muy difícil (pero no imposible) rastrear la ubicación y la actividad de un usuario del Dark Web. Esta atención aumentada a la seguridad y al anonimato es lo que caracteriza al Dark Web.</p>
+                <p>Su propósito original fue la protección de la libertad de expresión en regímenes autoritarios, permitiendo que la información fluya sin censura estatal ni vigilancia comercial.</p>
+            </section>
+
+            <section id="seguridad">
+                <h2>4. Seguridad Avanzada y Protocolos Críticos</h2>
+                <p>Navegar por estas capas requiere el uso de máquinas virtuales (VM) y sistemas operativos "amnésicos" como <strong>Tails</strong>. Estos sistemas no escriben en el disco duro, eliminando cualquier rastro de actividad al apagar el equipo. La seguridad en la red profunda no es solo una opción, es un protocolo de supervivencia digital.</p>
+                <p>La protección contra las amenazas cibernéticas requiere un enfoque proactivo que incluya la implementación de las mejores prácticas de seguridad, la educación de los usuarios y la protección de los sistemas de red.</p>
+                <p>Una de las mejores prácticas para proteger sus sistemas es actualizar periódicamente el software de todos los dispositivos y aplicaciones. Esto ayuda a corregir las vulnerabilidades que los ciberdelincuentes aprovechan para acceder a sus datos confidenciales. 
+                   El uso de contraseñas seguras y únicas para cada cuenta añade una capa adicional de protección. Educar a los usuarios sobre la importancia de la higiene de las contraseñas y brindarles capacitación sobre cómo identificar intentos de phishing puede reducir significativamente el riesgo de una brecha de seguridad.</p>
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" alt="Cifrado">
+            </section>
+        </article>
+
+        <section class="author-box">
+            <img src="https://i.pravatar.cc/150?u=nelda" alt="Nelda Rojas Erazo">
+            <div>
+                <h4>Nelda Rojas Erazo</h4>
+                <p><strong>Especialista en Ciberseguridad y Ética Digital.</strong> Nelda es consultora independiente dedicada a la educación sobre privacidad y seguridad en redes no indexadas. Su enfoque combina la pedagogía digital con el análisis técnico de las capas ocultas de Internet para fomentar un entorno digital más seguro.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="intranetModal" class="modal">
+        <div class="modal-content">
+            <div id="login-form">
+                <h2 style="color: var(--accent-color); font-size: 1.2rem; margin-bottom: 30px;">ACCESO AL NODO CENTRAL</h2>
+                <input type="password" id="passInput" placeholder="TOKEN DE ENCRIPTACIÓN">
+                <button class="btn-access" onclick="checkPass()">AUTENTICAR</button>
+                <p id="error-msg" style="color: var(--danger); font-size: 0.75rem; display: none; margin-top: 20px;">ERROR: Credenciales no válidas.</p>
+            </div>
+
+            <div id="secret-panel" style="display:none; text-align: left;">
+                <h2 style="color: var(--accent-color); font-size: 1rem;">BIENVENIDA, NELDA</h2>
+                <div style="font-size: 0.8rem; color: #888;">
+                    > IP: 192.168.1.104 [Oculta]<br>
+                    > Estado: Sesión Administrador Activa<br>
+                    > Logs: Encriptados AES-256
+                </div>
+                <button onclick="closeModal()" class="btn-access" style="background:#222; color: white; margin-top: 25px;">CERRAR SESIÓN</button>
+            </div>
+            
+            <button onclick="closeModal()" id="cancel-btn" style="background:none; border:none; color:#444; cursor:pointer; margin-top:20px; font-size: 0.8rem;">[ CANCELAR ]</button>
+        </div>
+    </div>
+
+    <script>
+        // SEGURIDAD: Bloqueo de Teclas F12 y Atajos de Inspección
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) return false;
+            if(e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) return false;
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+        };
+
+        // FUNCIONES MODAL
+        function openModal() {
+            document.getElementById("intranetModal").style.display = "block";
+            document.getElementById("login-form").style.display = "block";
+            document.getElementById("secret-panel").style.display = "none";
+        }
+
+        function closeModal() {
+            document.getElementById("intranetModal").style.display = "none";
+        }
+
+        function checkPass() {
+            const pass = document.getElementById("passInput").value;
+            // Password de acceso: admin123
+            if(pass === "admin123") {
+                document.getElementById("login-form").style.display = "none";
+                document.getElementById("secret-panel").style.display = "block";
+                document.getElementById("cancel-btn").style.display = "none";
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+                document.getElementById("passInput").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
